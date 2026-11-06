@@ -23,7 +23,15 @@ function racerDir() {
   return join("/home/toxic/pens/bench/products", "code-racer")
 }
 function rigDir() {
-  return join(PEN, "codeflux-rig")
+  return join(PEN, "fluxling-rig")
+}
+
+/** rig — delegate to the fluxling-rig Bun/TS harness (Bun-forward, tsgo-checked). */
+async function rig(args: string[]) {
+  const rigBin = join(rigDir(), "bin", "fluxling-rig.ts")
+  const { spawn } = await import("node:child_process")
+  const child = spawn("bun", [rigBin, ...args], { stdio: "inherit" })
+  await new Promise<void>((resolve) => child.on("exit", () => resolve()))
 }
 
 async function transform(args: string[]) {
@@ -287,8 +295,7 @@ async function main() {
       process.exit(1)
       break
     case "rig":
-      console.error("fluxling rig: use codeflux-rig directly (bun rig_agent.py)")
-      process.exit(1)
+      await rig(rest)
       break
     case "help":
     case "--help":
