@@ -19,7 +19,7 @@ export type EmbedOptions = {
 }
 
 export async function embed(text: string, opts: EmbedOptions = {}): Promise<number[]> {
-  const apiKey = opts.apiKey ?? process.env.FREEINFERENCE_API_KEY
+  const apiKey = opts.apiKey ?? process.env.FREEINFERENCE_API_KEY ?? (await resolveFreeInferenceKey())
   if (!apiKey) throw new Error("embed: FREEINFERENCE_API_KEY not set")
   const res = await fetch(opts.url ?? DEFAULT_EMBED_URL, {
     method: "POST",
@@ -31,6 +31,31 @@ export async function embed(text: string, opts: EmbedOptions = {}): Promise<numb
   const emb = doc.data?.[0]?.embedding
   if (!emb || emb.length === 0) throw new Error("embed: empty embedding")
   return emb
+}
+
+/**
+ * Resolve FREEINFERENCE_API_KEY from the kryptos keyring (estate SSOT) when
+ * the process env doesn't carry it. kryptos env emits shell-quoted KEY='value'.
+ */
+async function resolveFreeInferenceKey(): Promise<string | undefined> {
+  try {
+    const { execFile } = await import("node:child_process")
+    const value = await new Promise<string | undefined>((resolve) => {
+      execFile("kryptos", ["--json", "get", "FREEINFERENCE_API_KEY", "--no-fuzzy"], { timeout: 8000 }, (err, stdout) => {
+        if (err) return resolve(undefined)
+        try {
+          const parsed = JSON.parse(stdout)
+          const secret = parsed?.secret ?? parsed?.value ?? parsed
+          resolve(typeof secret === "string" && secret ? secret : undefined)
+        } catch {
+          resolve(undefined)
+        }
+      })
+    })
+    return value
+  } catch {
+    return undefined
+  }
 }
 
 // --- tool catalog + retrieval ---
