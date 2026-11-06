@@ -14,13 +14,13 @@
 import { existsSync } from "node:fs"
 import { join, dirname } from "node:path"
 
-const PEN = process.env.CODEFLUX_PEN ?? "/home/toxic/pens/codeflux/products"
+const PEN = process.env.CODEFLUX_PEN ?? "/home/toxic/pens/flux/products"
 
 function patchlingDir() {
   return join(PEN, "codeflux-patchling")
 }
 function racerDir() {
-  return join(PEN, "code-racer")
+  return join("/home/toxic/pens/bench/products", "code-racer")
 }
 function rigDir() {
   return join(PEN, "codeflux-rig")
@@ -165,7 +165,7 @@ async function transform(args: string[]) {
   const script = `
 import sys
 sys.path.insert(0, ${JSON.stringify(patchlingDir())})
-from patchling.freeinference import generate_diff
+from fluxling.freeinference import generate_diff
 import os
 print(generate_diff(
   ${JSON.stringify(environment)},
