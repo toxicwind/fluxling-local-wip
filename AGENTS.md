@@ -1,7 +1,7 @@
-# AGENTS.md — fluxling (consolidated codeflux product)
+# AGENTS.md — fluxling (consolidated fluxling product)
 
 > **Living code (2026-11-04, architect directive).** fluxling is the
-> consolidation of the codeflux family — patchling (transformation),
+> consolidation of the fluxling family — patchling (transformation),
 > code-racer (racing), rig (harness). Agents MAY modify, mutate, and add to it
 > as they use it. Do not treat any part as frozen. Extend additive-only and
 > keep each family member's public contract.
@@ -13,10 +13,10 @@ fluxling is the umbrella product for the estate's natural-language code
 
 | Member | Role | Lives at |
 |---|---|---|
-| `fluxling.transform` | bounded NL code transformation (`generate_diff`/`smartapply`/`mutate`) | `pens/codeflux/products/codeflux-patchling` |
-| `fluxling.race` | race candidate strategies, first-passing-acceptance-test wins | `pens/codeflux/products/code-racer` |
-| `fluxling.rig` | agent-loop / rig harness around the transform | `pens/codeflux/products/codeflux-rig` |
-| `fluxling.freeinference` | freeinference/qwen backend via rhodochrosite :25193 | `pens/codeflux/products/codeflux-patchling/patchling/freeinference.py` |
+| `fluxling.transform` | bounded NL code transformation (`generate_diff`/`smartapply`/`mutate`) | `pens/fluxling/products/fluxling-transform` |
+| `fluxling.race` | race candidate strategies, first-passing-acceptance-test wins | `pens/fluxling/products/code-racer` |
+| `fluxling.rig` | agent-loop / rig harness around the transform | `pens/fluxling/products/fluxling-rig` |
+| `fluxling.freeinference` | freeinference/qwen backend via rhodochrosite :25193 | `pens/fluxling/products/fluxling-transform/patchling/freeinference.py` |
 
 ## Living-code rules
 

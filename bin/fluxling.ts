@@ -1,5 +1,5 @@
 #!/usr/bin/env bun
-// fluxling — consolidated codeflux CLI (living code).
+// fluxling — consolidated fluxling CLI (living code).
 //
 // Usage:
 //   fluxling transform "<goal>" [--files ...] [--model qwen3.6-35b]
@@ -17,7 +17,7 @@ import { join, dirname } from "node:path"
 const PEN = process.env.CODEFLUX_PEN ?? "/home/toxic/pens/flux/products"
 
 function patchlingDir() {
-  return join(PEN, "codeflux-patchling")
+  return join(PEN, "fluxling-transform")
 }
 function racerDir() {
   return join("/home/toxic/pens/bench/products", "code-racer")
@@ -117,7 +117,7 @@ async function transform(args: string[]) {
   }
   const py = join(patchlingDir(), ".venv/bin/python")
   if (!existsSync(py)) {
-    console.error(`fluxling transform: no venv at ${py}; run 'pip install -e .' in codeflux-patchling`)
+    console.error(`fluxling transform: no venv at ${py}; run 'pip install -e .' in fluxling-transform`)
     process.exit(1)
   }
   // Build environment from the listed files BEFORE the script (the script
@@ -334,7 +334,7 @@ COMMANDS
       Empirical strategy racing — delegates to code-racer (bun run_candidate.py).
 
   rig
-      Agent-loop rig harness — delegates to codeflux-rig (bun rig_agent.py).
+      Agent-loop rig harness — delegates to fluxling-rig (bun rig_agent.py).
 
   help | --help | -h
       Show this help.
@@ -349,8 +349,8 @@ BACKENDS
   nano-gpt       → upstream default
 
 SEE ALSO
-  fluxling.race (code-racer), fluxling.rig (codeflux-rig), fluxling.transform
-  (codeflux-patchling) — the consolidated codeflux family.
+  fluxling.race (code-racer), fluxling.rig (fluxling-rig), fluxling.transform
+  (fluxling-transform) — the consolidated fluxling family.
 `)
 }
 
