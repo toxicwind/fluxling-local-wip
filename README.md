@@ -8,7 +8,7 @@
 
 ---
 
-## Consolidated codeflux product: NL code transformation (patchling) + strategy racing (code-racer) + rig harness. Living code.
+## Consolidated fluxling product: NL code transformation (patchling) + strategy racing (code-racer) + rig harness. Living code.
 
 <p align="center">
   <a href="docs/">Explore the docs »</a> ·

@@ -1,0 +1,57 @@
+[
+  {
+    "from": "codeflux-patchling",
+    "to": "fluxling-transform",
+    "file": "AGENTS.md"
+  },
+  {
+    "from": "codeflux-rig",
+    "to": "fluxling-rig",
+    "file": "AGENTS.md"
+  },
+  {
+    "from": "codeflux",
+    "to": "fluxling",
+    "file": "AGENTS.md"
+  },
+  {
+    "from": "codeflux",
+    "to": "fluxling",
+    "file": "README.md"
+  },
+  {
+    "from": "codeflux-patchling",
+    "to": "fluxling-transform",
+    "file": "bin/fluxling.ts"
+  },
+  {
+    "from": "codeflux-rig",
+    "to": "fluxling-rig",
+    "file": "bin/fluxling.ts"
+  },
+  {
+    "from": "codeflux",
+    "to": "fluxling",
+    "file": "bin/fluxling.ts"
+  },
+  {
+    "from": "codeflux",
+    "to": "fluxling",
+    "file": "mcp/server.ts"
+  },
+  {
+    "from": "codeflux-patchling",
+    "to": "fluxling-transform",
+    "file": "package.json"
+  },
+  {
+    "from": "codeflux-rig",
+    "to": "fluxling-rig",
+    "file": "package.json"
+  },
+  {
+    "from": "codeflux",
+    "to": "fluxling",
+    "file": "package.json"
+  }
+]

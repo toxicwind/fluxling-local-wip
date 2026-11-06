@@ -16,7 +16,7 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { z } from "zod"
 import { spawnSync } from "node:child_process"
 
-const FLUXLING = "/home/toxic/pens/codeflux/products/fluxling/bin/fluxling.ts"
+const FLUXLING = "/home/toxic/pens/fluxling/products/fluxling/bin/fluxling.ts"
 const server = new McpServer({ name: "fluxling", version: "0.1.0" })
 
 server.tool(

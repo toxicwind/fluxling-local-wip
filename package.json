@@ -1,15 +1,15 @@
 {
   "name": "fluxling",
   "version": "0.1.0",
-  "description": "Consolidated codeflux product: NL code transformation (patchling) + strategy racing (code-racer) + rig harness. Living code.",
+  "description": "Consolidated fluxling product: NL code transformation (patchling) + strategy racing (code-racer) + rig harness. Living code.",
   "type": "module",
   "bin": {
     "fluxling": "bin/fluxling.ts"
   },
   "scripts": {
-    "transform": "cd ../codeflux-patchling && pip install -e . && pytest tests/",
+    "transform": "cd ../fluxling-transform && pip install -e . && pytest tests/",
     "race": "cd ../code-racer && bun run_candidate.py --help",
-    "rig": "cd ../codeflux-rig && bun rig_agent.py --help"
+    "rig": "cd ../fluxling-rig && bun rig_agent.py --help"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
