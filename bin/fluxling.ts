@@ -290,10 +290,61 @@ async function main() {
       console.error("fluxling rig: use codeflux-rig directly (bun rig_agent.py)")
       process.exit(1)
       break
+    case "help":
+    case "--help":
+    case "-h":
+      printHelp()
+      break
     default:
-      console.error(`fluxling: unknown command '${cmd}'. Commands: transform, smell, docs-organize, delend, race, rig`)
+      console.error(`fluxling: unknown command '${cmd}'. Run 'fluxling --help' for usage.`)
       process.exit(1)
   }
+}
+
+function printHelp() {
+  console.log(`fluxling — natural-language code transformation + empirical strategy racing
+
+USAGE
+  fluxling <command> [args]
+
+COMMANDS
+  transform <goal> [--apply] [--file <path>]
+      Natural-language code transformation. NL goal → working diff via the
+      router (rhodochrosite :25193, qwen3.6-35b). --apply writes the diff.
+      Bounded primitive: files in, files out, no agent loop.
+
+  smell <dir>
+      Code-smell audit: ranks monolith files (>200 lines) and bare-except-heavy
+      modules. Reports the worst offenders for refactor.
+
+  docs-organize <dir>
+      Organize/audit docs in a directory (structure, naming, gaps).
+
+  delend <subcommand>
+      Ergane-lineage speculative merge queue: init/guard/checkpoint/land.
+
+  race
+      Empirical strategy racing — delegates to code-racer (bun run_candidate.py).
+
+  rig
+      Agent-loop rig harness — delegates to codeflux-rig (bun rig_agent.py).
+
+  help | --help | -h
+      Show this help.
+
+ENV
+  PATCHLING_MODEL       router model (default qwen3.6-35b)
+  FLUXLING_SSH_HOST     remote box for ssh transforms (default 10.0.0.246)
+  FREEINFERENCE_API_KEY embedding key (falls back to kryptos keyring)
+
+BACKENDS
+  freeinference  → rhodochrosite :25193, default qwen3.6-35b (bare id)
+  nano-gpt       → upstream default
+
+SEE ALSO
+  fluxling.race (code-racer), fluxling.rig (codeflux-rig), fluxling.transform
+  (codeflux-patchling) — the consolidated codeflux family.
+`)
 }
 
 // delend — ergane lineage: init/guard/checkpoint/land (speculative merge queue)
