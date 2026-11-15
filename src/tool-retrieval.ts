@@ -7,8 +7,8 @@
 
 import { createHash } from "node:crypto"
 
-// --- bge-m3 embedding client (freeinference lane) ---
-const DEFAULT_EMBED_URL = "https://freeinference.org/v1/embeddings"
+// --- bge-m3 embedding client (mimetite :25193 lane) ---
+const DEFAULT_EMBED_URL = "http://127.0.0.1:25193/v1/embeddings"
 const DEFAULT_MODEL = "bge-m3"
 const DIM = 1024
 
@@ -34,7 +34,7 @@ export async function embed(text: string, opts: EmbedOptions = {}): Promise<numb
 }
 
 /**
- * Resolve FREEINFERENCE_API_KEY from the kryptos keyring (estate SSOT) when
+ * Resolve FREEINFERENCE_API_KEY from the kryptos keyring (Pens SSOT) when
  * the process env doesn't carry it. kryptos env emits shell-quoted KEY='value'.
  */
 async function resolveFreeInferenceKey(): Promise<string | undefined> {
