@@ -1,4 +1,4 @@
-// fluxling ssh — the estate's sshpass helper (argv-based, zero shell quoting).
+// fluxling ssh — the Pens's sshpass helper (argv-based, zero shell quoting).
 //
 // Every previous box probe broke on quoting: nested `"` inside a BunShell
 // string gets eaten by the 2s-guard shim ("Bad port" / "stricthostchecking"

@@ -1,10 +1,10 @@
 #!/usr/bin/env bun
 /**
- * fluxling-mcp — MCP server exposing fluxling's transform/smell as tools.
+ * fluxling-mcp — MCP server exposing fluxling's agent-runner + transform tools.
  *
- * Makes fluxling a first-class MCP citizen (like the estate's other products):
- * agents call `fluxling_transform` / `fluxling_smell` via the gateway instead
- * of shelling out. Uses the @modelcontextprotocol/sdk.
+ * Makes fluxling a first-class MCP citizen (like the Pens's other products):
+ * agents call `fluxling_transform` / `fluxling_smell` / `fluxling_rig` via the
+ * gateway instead of shelling out. Uses the @modelcontextprotocol/sdk.
  *
  * Usage:
  *   bun mcp/server.ts                          # stdio (for the gateway)
@@ -16,12 +16,12 @@ import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/
 import { z } from "zod"
 import { spawnSync } from "node:child_process"
 
-const FLUXLING = "/home/toxic/pens/fluxling/products/fluxling/bin/fluxling.ts"
+const FLUXLING = "/home/toxic/pens/flux/products/fluxling/bin/fluxling.ts"
 const server = new McpServer({ name: "fluxling", version: "0.1.0" })
 
 server.tool(
   "fluxling_transform",
-  "Generate a code diff for a natural-language goal via the rhodochrosite router. Optionally trio/argos-aware (--trio) and SSH-native (--remote/--ssh-pass).",
+  "Generate a code diff for a natural-language goal via the mimetite router. Optionally trio/argos-aware (--trio) and SSH-native (--remote/--ssh-pass).",
   {
     goal: z.string().describe("The natural-language transformation goal"),
     files: z.array(z.string()).describe("Files to transform (local paths or remote box paths)"),
@@ -53,6 +53,25 @@ server.tool(
     const args = ["smell", dir]
     if (goal) args.push("--goal", goal)
     if (apply) args.push("--apply")
+    const res = spawnSync("bun", [FLUXLING, ...args], { encoding: "utf8", timeout: 120_000 })
+    return {
+      content: [{ type: "text", text: (res.stdout ?? "").slice(0, 60000) }],
+    }
+  },
+)
+
+
+server.tool(
+  "fluxling_rig",
+  "Run the fluxling agent-loop rig harness (attempt → verify → outbox) once or as a serve loop.",
+  {
+    once: z.boolean().optional().describe("Run all tasks once and exit (default: serve loop)"),
+    config: z.string().optional().describe("Explicit rig.yml path"),
+  },
+  async ({ once, config }) => {
+    const args = ["rig"]
+    if (once) args.push("--once")
+    if (config) args.push("--config", config)
     const res = spawnSync("bun", [FLUXLING, ...args], { encoding: "utf8", timeout: 120_000 })
     return {
       content: [{ type: "text", text: (res.stdout ?? "").slice(0, 60000) }],

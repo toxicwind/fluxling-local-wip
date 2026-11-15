@@ -1,5 +1,5 @@
 // Live verification for fluxling tool-retrieval. This is the REAL coverage
-// gate (per estate doctrine: .test.ts proves math, .live.ts proves it works
+// gate (per Pens doctrine: .test.ts proves math, .live.ts proves it works
 // against the live bge-m3 lane). Run: bun test/tool-retrieval.live.ts
 //
 // Verifies: (1) bge-m3 embed returns 1024-dim, (2) retrieval ranks a real

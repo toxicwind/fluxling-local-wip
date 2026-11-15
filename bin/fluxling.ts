@@ -8,7 +8,7 @@
 //   fluxling smell <dir> [--goal "refactor X"]   # autonomous: detect smells + refactor
 //
 // The transform subcommand routes through the freeinference/qwen backend on
-// the estate router (:25193) by default. See AGENTS.md for the living-code
+// the Pens router (:25193) by default. See AGENTS.md for the living-code
 // doctrine.
 
 import { existsSync } from "node:fs"
@@ -69,7 +69,7 @@ async function transform(args: string[]) {
   }
   // Trio + Argos awareness: build a context prefix (route-trace + corpus
   // recall) that's prepended to the environment AFTER it's declared. trio's
-  // searchRoutes finds the dispatch-table entries; argos recalls the estate
+  // searchRoutes finds the dispatch-table entries; argos recalls the Pens
   // docs/products. Both make the model aware of the ecosystem, not just the
   // raw file.
   let contextPrefix = ""
@@ -91,7 +91,7 @@ async function transform(args: string[]) {
       console.error(`[fluxling] trio unavailable: ${(e as Error).message}`)
     }
     try {
-      const argosUrl = process.env.ARGOS_URL ?? "http://127.0.0.1:25251/pens-corpus/_search"
+      const argosUrl = process.env.ARGOS_URL ?? "http://127.0.0.1:25254/pens-corpus/_search"
       const res = await fetch(argosUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -317,7 +317,7 @@ USAGE
 COMMANDS
   transform <goal> [--apply] [--file <path>]
       Natural-language code transformation. NL goal → working diff via the
-      router (rhodochrosite :25193, qwen3.6-35b). --apply writes the diff.
+      router (mimetite :25193, nim-deepseek-v4-flash). --apply writes the diff.
       Bounded primitive: files in, files out, no agent loop.
 
   smell <dir>
@@ -345,7 +345,7 @@ ENV
   FREEINFERENCE_API_KEY embedding key (falls back to kryptos keyring)
 
 BACKENDS
-  freeinference  → rhodochrosite :25193, default qwen3.6-35b (bare id)
+  freeinference  → mimetite :25193, default nim-deepseek-v4-flash (bare id)
   nano-gpt       → upstream default
 
 SEE ALSO
@@ -472,7 +472,7 @@ async function docsOrganize(args: string[]) {
     console.error('fluxling docs-organize: missing <topic-regex> — e.g. "eap|tool.retrieval"')
     process.exit(1)
   }
-  let pensArg = "geode,olympus,barn,ranch,estate"
+  let pensArg = "geode,olympus,barn,ranch,Pens"
   let outPath = ""
   let write = false
   for (let i = 1; i < args.length; i++) {
