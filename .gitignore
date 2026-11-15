@@ -3,3 +3,4 @@ dist/
 *.log
 .DS_Store
 .env.github/ # workflow scope not on any estate token (anomaly #84)
+server
